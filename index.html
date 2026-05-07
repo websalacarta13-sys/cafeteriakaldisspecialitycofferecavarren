@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaldis Specialty Coffee | Recavarren 598, Miraflores</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rojo-oscuro: #4A0000;
+            --rojo-vino: #6B0F1A;
+            --rojo-carmesi: #8B0000;
+            --rojo-tierra: #A52A2A;
+            --chocolate: #3E2723;
+            --chocolate-light: #5D4037;
+            --chocolate-medio: #4E342E;
+            --oro: #C9A96E;
+            --oro-brillante: #F0E68C;
+            --blanco-crema: #FFF8E1;
+            --rojo-brillante: #FF6B6B;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: linear-gradient(135deg, var(--rojo-oscuro) 0%, var(--chocolate) 30%, var(--rojo-vino) 60%, var(--chocolate-light) 100%);
+            color: var(--blanco-crema);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* CAFÉ CAYENDO */
+        .coffee-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .coffee-bean {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            text-shadow: 0 0 10px var(--rojo-brillante);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* LUCES BRILLANTES ROJO-MARRÓN */
+        .glow-light {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.5) 0%, rgba(139, 0, 0, 0.3) 40%, transparent 70%);
+            filter: blur(50px);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        /* HEADER ELEGANTE */
+        header {
+            position: relative;
+            text-align: center;
+            padding: 100px 20px 80px;
+            background: linear-gradient(to bottom, rgba(74, 0, 0, 0.9), rgba(62, 39, 35, 0.8), transparent);
+        }
+
+        .logo-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.4) 0%, rgba(139, 0, 0, 0.2) 50%, transparent 70%);
+            border-radius: 50%;
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.15); }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 6rem;
+            color: var(--oro-brillante);
+            text-shadow: 
+                0 0 20px rgba(201, 169, 110, 0.9), 
+                0 0 40px rgba(139, 0, 0, 0.6),
+                0 0 60px rgba(201, 169, 110, 0.4);
+            position: relative;
+            z-index: 2;
+            letter-spacing: 5px;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { text-shadow: 0 0 20px rgba(201, 169, 110, 0.9), 0 0 40px rgba(139, 0, 0, 0.6); }
+            50% { text-shadow: 0 0 30px rgba(201, 169, 110, 1), 0 0 50px rgba(139, 0, 0, 0.8), 0 0 70px rgba(201, 169, 110, 0.6); }
+        }
+
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--oro);
+            margin-top: 15px;
+            font-style: italic;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            font-weight: 300;
+            text-shadow: 0 2px 10px rgba(139, 0, 0, 0.5);
+        }
+
+        .location-badge {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.4), rgba(62, 39, 35, 0.4));
+            border: 2px solid var(--oro);
+            border-radius: 50px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--oro-brillante);
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 0 20px rgba(201, 169, 110, 0.3),
+                inset 0 0 20px rgba(139, 0, 0, 0.2);
+            letter-spacing: 2px;
+        }
+
+        /* MINI ANUNCIOS FLOTANTES */
+        .floating-ads {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mini-ad {
+            background: linear-gradient(135deg, rgba(74, 0, 0, 0.95), rgba(62, 39, 35, 0.95));
+            border: 2px solid var(--oro);
+            border-radius: 20px;
+            padding: 20px;
+            width: 220px;
+            box-shadow: 
+                0 5px 25px rgba(0,0,0,0.5), 
+                0 0 20px rgba(139, 0, 0, 0.4),
+                inset 0 0 20px rgba(201, 169, 110, 0.1);
+            animation: slideIn 0.5s ease-out, float 6s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .mini-ad:hover {
+            transform: scale(1.05) translateX(-10px);
+            box-shadow: 0 8px 30px rgba(139, 0, 0, 0.6);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .mini-ad h4 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--oro-brillante);
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px rgba(201, 169, 110, 0.5);
+        }
+
+        .mini-ad p {
+            font-family: 'Lora', serif;
+            font-size: 0.9rem;
+            color: var(--blanco-crema);
+            line-height: 1.5;
+        }
+
+        .mini-ad .price {
+            font-family: 'Playfair Display', serif;
+            color: var(--oro);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            text-shadow: 0 0 5px rgba(201, 169, 110, 0.5);
+        }
+
+        /* SECCIONES PRINCIPALES */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            text-align: center;
+            color: var(--oro-brillante);
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            text-shadow: 0 0 15px rgba(201, 169, 110, 0.6);
+            letter-spacing: 3px;
+        }
+
+        .section-title::after {
+            content: '☕';
+            display: block;
+            font-size: 2rem;
+            margin-top: 15px;
+            animation: bounce 2s infinite;
+            text-shadow: 0 0 20px var(--rojo-brillante);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* GALERÍA DE FOTOS */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            border: 3px solid var(--oro);
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.5), 
+                0 0 30px rgba(139, 0, 0, 0.3),
+                inset 0 0 30px rgba(201, 169, 110, 0.1);
+            transition: transform 0.4s;
+            height: 320px;
+            background: linear-gradient(135deg, var(--chocolate), var(--rojo-vino));
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 15px 50px rgba(0,0,0,0.6), 
+                0 0 40px rgba(139, 0, 0, 0.5);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 0.4s;
+        }
+
+        .gallery-item:hover img {
+            filter: brightness(1.1) saturate(1.2);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(74, 0, 0, 0.95), transparent);
+            padding: 25px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: var(--oro-brillante);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* OPINIONES */
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            margin: 50px 0;
+        }
+
+        .review-card {
+            background: linear-gradient(135deg, rgba(74, 0, 0, 0.85), rgba(62, 39, 35, 0.8));
+            border: 2px solid var(--oro);
+            border-radius: 25px;
+            padding: 35px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 5px 25px rgba(0,0,0,0.4),
+                0 0 20px rgba(139, 0, 0, 0.3);
+            transition: all 0.4s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 15px 40px rgba(139, 0, 0, 0.4),
+                0 0 30px rgba(201, 169, 110, 0.2);
+            border-color: var(--oro-brillante);
+        }
+
+        .stars {
+            color: var(--oro-brillante);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px rgba(201, 169, 110, 0.5);
+        }
+
+        .review-text {
+            font-family: 'Libre Baskerville', serif;
+            font-style: italic;
+            line-height: 1.9;
+            color: var(--blanco-crema);
+            font-size: 1.1rem;
+        }
+
+        .reviewer-name {
+            margin-top: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--oro);
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .review-source {
+            font-family: 'Lora', serif;
+            font-size: 0.9rem;
+            color: var(--oro);
+            margin-top: 8px;
+            opacity: 0.8;
+        }
+
+        .quote-mark {
+            position: absolute;
+            top: 10px;
+            right: 25px;
+            font-size: 5rem;
+            color: var(--rojo-carmesi);
+            opacity: 0.4;
+            font-family: 'Great Vibes', cursive;
+            line-height: 1;
+        }
+
+        /* MAPA */
+        .map-section {
+            background: linear-gradient(135deg, rgba(74, 0, 0, 0.7), rgba(62, 39, 35, 0.6));
+            border-radius: 35px;
+            padding: 50px;
+            margin: 50px 0;
+            border: 3px solid var(--oro);
+            box-shadow: 
+                0 0 50px rgba(139, 0, 0, 0.3),
+                inset 0 0 30px rgba(201, 169, 110, 0.1);
+        }
+
+        .map-container {
+            border-radius: 25px;
+            overflow: hidden;
+            border: 3px solid var(--oro);
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.5),
+                0 0 20px rgba(139, 0, 0, 0.3);
+        }
+
+        .address-box {
+            text-align: center;
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.3), rgba(62, 39, 35, 0.3));
+            border-radius: 20px;
+            border: 2px solid var(--oro);
+            box-shadow: inset 0 0 20px rgba(201, 169, 110, 0.1);
+        }
+
+        .address-box h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--oro-brillante);
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(201, 169, 110, 0.5);
+        }
+
+        .address-box p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--blanco-crema);
+            line-height: 1.7;
+            letter-spacing: 1px;
+        }
+
+        .map-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--rojo-carmesi), var(--chocolate-light));
+            color: var(--blanco-crema);
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            box-shadow: 
+                0 5px 20px rgba(139, 0, 0, 0.5),
+                0 0 15px rgba(201, 169, 110, 0.3);
+            border: 2px solid var(--oro);
+        }
+
+        .map-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 8px 30px rgba(139, 0, 0, 0.7),
+                0 0 25px rgba(201, 169, 110, 0.5);
+            background: linear-gradient(135deg, var(--rojo-vino), var(--chocolate));
+        }
+
+        /* MENÚ DESTACADO */
+        .menu-highlight {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .menu-item {
+            background: linear-gradient(135deg, rgba(107, 15, 26, 0.9), rgba(62, 39, 35, 0.95));
+            border-radius: 25px;
+            padding: 35px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .menu-item:hover {
+            border-color: var(--oro);
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 50px rgba(139, 0, 0, 0.3),
+                0 0 30px rgba(201, 169, 110, 0.2);
+        }
+
+        .menu-item:hover::before {
+            opacity: 1;
+        }
+
+        .menu-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(201, 169, 110, 0.5));
+        }
+
+        .menu-item h3 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--oro-brillante);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(201, 169, 110, 0.4);
+        }
+
+        .menu-item p {
+            font-family: 'Lora', serif;
+            color: var(--blanco-crema);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .menu-price {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.4), rgba(62, 39, 35, 0.4));
+            border-radius: 25px;
+            color: var(--oro-brillante);
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            border: 1px solid var(--oro);
+            box-shadow: 0 0 15px rgba(201, 169, 110, 0.2);
+        }
+
+        /* HORARIO */
+        .hours-box {
+            background: linear-gradient(135deg, rgba(74, 0, 0, 0.6), rgba(62, 39, 35, 0.5));
+            border: 3px solid var(--oro);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px auto;
+            max-width: 550px;
+            box-shadow: 
+                0 10px 40px rgba(0,0,0,0.4),
+                0 0 30px rgba(139, 0, 0, 0.3),
+                inset 0 0 30px rgba(201, 169, 110, 0.1);
+        }
+
+        .hours-box h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--oro-brillante);
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(201, 169, 110, 0.5);
+        }
+
+        .hours-list {
+            list-style: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--blanco-crema);
+            letter-spacing: 1px;
+        }
+
+        .hours-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.3);
+            font-weight: 300;
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .hours-list strong {
+            color: var(--oro);
+            font-weight: 600;
+        }
+
+        .open-now {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 30px;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.3), rgba(139, 0, 0, 0.2));
+            border: 2px solid #4CAF50;
+            border-radius: 25px;
+            color: #81C784;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            animation: pulse-green 2s infinite;
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.3);
+        }
+
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 5px rgba(76, 175, 80, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(76, 175, 80, 0.8); }
+        }
+
+        /* FOOTER ELEGANTE */
+        footer {
+            background: linear-gradient(to top, var(--rojo-oscuro), var(--chocolate));
+            padding: 80px 20px 40px;
+            text-align: center;
+            border-top: 3px solid var(--oro);
+            position: relative;
+        }
+
+        .footer-glow {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 500px;
+            height: 200px;
+            background: radial-gradient(ellipse, rgba(201, 169, 110, 0.3) 0%, rgba(139, 0, 0, 0.2) 50%, transparent 70%);
+        }
+
+        .footer-logo {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--oro-brillante);
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(201, 169, 110, 0.6);
+        }
+
+        .footer-text {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--blanco-crema);
+            font-size: 1.1rem;
+            line-height: 1.9;
+            max-width: 600px;
+            margin: 0 auto;
+            letter-spacing: 1px;
+        }
+
+        .footer-text p {
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.4), rgba(62, 39, 35, 0.4));
+            border: 2px solid var(--oro);
+            color: var(--oro-brillante);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.4s;
+            box-shadow: 0 0 15px rgba(201, 169, 110, 0.2);
+        }
+
+        .social-links a:hover {
+            background: linear-gradient(135deg, var(--rojo-carmesi), var(--chocolate-light));
+            color: var(--blanco-crema);
+            transform: rotate(360deg) scale(1.1);
+            box-shadow: 0 0 25px rgba(201, 169, 110, 0.6);
+        }
+
+        .copyright {
+            margin-top: 40px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--oro);
+            opacity: 0.8;
+            letter-spacing: 2px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 { font-size: 3.5rem; }
+            .section-title { font-size: 2.5rem; }
+            .floating-ads { display: none; }
+            .gallery { grid-template-columns: 1fr; }
+            .reviews-container { grid-template-columns: 1fr; }
+            .menu-highlight { grid-template-columns: 1fr; }
+        }
+
+        /* SCROLLBAR PERSONALIZADA ROJO-MARRÓN */
+        ::-webkit-scrollbar {
+            width: 14px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--rojo-oscuro);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--oro), var(--rojo-carmesi), var(--chocolate-light));
+            border-radius: 7px;
+            border: 2px solid var(--rojo-oscuro);
+        }
+
+        /* ANIMACIÓN DE ENTRADA */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* EFECTO DE BRILLO EN TEXTO */
+        .shimmer-text {
+            background: linear-gradient(90deg, var(--oro), var(--blanco-crema), var(--oro));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 3s linear infinite;
+        }
+
+        @keyframes textShine {
+            to { background-position: 200% center; }
+        }
+
+        /* DECORACIÓN DE HOJAS/CAFÉ EN ESQUINAS */
+        .corner-decor {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.3;
+            animation: rotate 10s linear infinite;
+            color: var(--oro);
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CAFÉ CAYENDO -->
+    <div class="coffee-rain" id="coffeeRain"></div>
+
+    <!-- LUCES BRILLANTES ROJO-MARRÓN -->
+    <div class="glow-light" style="top: 5%; left: 5%;"></div>
+    <div class="glow-light" style="top: 35%; right: 10%; animation-delay: 1s;"></div>
+    <div class="glow-light" style="bottom: 15%; left: 25%; animation-delay: 2s;"></div>
+    <div class="glow-light" style="top: 60%; left: 60%; animation-delay: 0.5s;"></div>
+
+    <!-- MINI ANUNCIOS FLOTANTES -->
+    <div class="floating-ads">
+        <div class="mini-ad">
+            <h4>¡Nuevo! V60</h4>
+            <p>Preparación manual con notas florales y cítricas de Ethiopia</p>
+            <div class="price">S/ 18.00</div>
+        </div>
+        <div class="mini-ad">
+            <h4>Happy Hour</h4>
+            <p>De 3pm a 6pm, 20% descuento en todos los espresso</p>
+            <div class="price">¡Aprovecha!</div>
+        </div>
+        <div class="mini-ad">
+            <h4>Cheesecake</h4>
+            <p>Hecho en casa, acompañado con tu café favorito</p>
+            <div class="price">S/ 14.00</div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-glow"></div>
+            <h1>Kaldis Specialty Coffee</h1>
+        </div>
+        <p class="subtitle">El Arte del Café de Especialidad</p>
+        <div class="location-badge">
+            📍 Calle Gral. Recavarren 598, Miraflores 15074, Perú
+        </div>
+    </header>
+
+    <!-- GALERÍA -->
+    <section class="section">
+        <h2 class="section-title">Nuestro Espacio</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=400&fit=crop" alt="Interior de Kaldis Specialty Coffee">
+                <div class="gallery-overlay">Ambiente Acogedor</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefda?w=600&h=400&fit=crop" alt="Preparación de café V60">
+                <div class="gallery-overlay">Métodos de Extracción</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&h=400&fit=crop" alt="Taza de café latte art">
+                <div class="gallery-overlay">Latte Art Perfecto</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&h=400&fit=crop" alt="Granos de café tostados">
+                <div class="gallery-overlay">Granos Seleccionados</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=600&h=400&fit=crop" alt="Postres y café">
+                <div class="gallery-overlay">Delicias de la Casa</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&h=400&fit=crop" alt="Barista preparando café">
+                <div class="gallery-overlay">Baristas Expertos</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENÚ DESTACADO -->
+    <section class="section">
+        <h2 class="section-title">Especialidades de la Casa</h2>
+        <div class="menu-highlight">
+            <div class="menu-item">
+                <div class="menu-icon">☕</div>
+                <h3>Espresso Clásico</h3>
+                <p>Shot doble de nuestro blend signature con notas de chocolate y avellana</p>
+                <div class="menu-price">S/ 9.00</div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon">🥛</div>
+                <h3>Macchiato</h3>
+                <p>Espresso con un toque de leche vaporizada y arte latte</p>
+                <div class="menu-price">S/ 10.00</div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon">🫗</div>
+                <h3>Cortado</h3>
+                <p>Balance perfecto entre espresso y leche, estilo español</p>
+                <div class="menu-price">S/ 10.00</div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-icon">🌸</div>
+                <h3>V60 Pour Over</h3>
+                <p>Preparación manual con café de origen único, notas florales</p>
+                <div class="menu-price">S/ 18.00</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OPINIONES REALES -->
+    <section class="section">
+        <h2 class="section-title">Lo que Dicen Nuestros Clientes</h2>
+        <div class="reviews-container">
+            <div class="review-card fade-in">
+                <span class="quote-mark">"</span>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Este pequeño café tiene un gran ambiente y un café aún mejor. Definitivamente vale la pena una visita. Ofrecen todo tipo de café y tés, así como algunas delicias deliciosas."</p>
+                <div class="reviewer-name">— Viajero de TripAdvisor</div>
+                <div class="review-source">TripAdvisor ★★★★★</div>
+            </div>
+            <div class="review-card fade-in">
+                <span class="quote-mark">"</span>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Es un lugar cómodo donde se puede saborear el café según varias opciones de prepararlo. Los postres se ven deliciosos también y la atención está genial. Un buen lugar para relajarse."</p>
+                <div class="reviewer-name">— Cliente Frecuente</div>
+                <div class="review-source">TripAdvisor ★★★★★</div>
+            </div>
+            <div class="review-card fade-in">
+                <span class="quote-mark">"</span>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Kaldis se distinguió por introducir métodos de extracción poco comunes en Lima. El V60 y el Aeropress son una experiencia sensorial única. ¡El café de especialidad en su máxima expresión!"</p>
+                <div class="reviewer-name">— El Comercio</div>
+                <div class="review-source">Diario El Comercio</div>
+            </div>
+            <div class="review-card fade-in">
+                <span class="quote-mark">"</span>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"El personal fue muy amable y el barista fue extremadamente agradable. El latte de vainilla estaba muy bueno y tenían varias otras opciones interesantes en el menú."</p>
+                <div class="reviewer-name">— Cliente Satisfecho</div>
+                <div class="review-source">Yelp Reviews ★★★★★</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HORARIO -->
+    <section class="section">
+        <div class="hours-box fade-in">
+            <h3>Horario de Atención</h3>
+            <ul class="hours-list">
+                <li><strong>Lunes a Viernes:</strong> 7:00 AM - 9:00 PM</li>
+                <li><strong>Sábados:</strong> 8:00 AM - 10:00 PM</li>
+                <li><strong>Domingos:</strong> 8:00 AM - 8:00 PM</li>
+            </ul>
+            <div class="open-now">🟢 Abierto Ahora</div>
+        </div>
+    </section>
+
+    <!-- MAPA -->
+    <section class="section">
+        <h2 class="section-title">Encuéntranos en Miraflores</h2>
+        <div class="map-section">
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.858!2d-77.029!3d-12.119!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c81!2sKaldis+Specialty+Coffee!5e0!3m2!1ses!2spe!4v1234567890"
+                    width="100%" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <div class="address-box">
+                <h3>Visítanos</h3>
+                <p>
+                    📍 Calle General Recavarren 598<br>
+                    Miraflores 15074, Lima, Perú<br>
+                    <em>A una cuadra de Larco Mar, en el corazón de Miraflores</em>
+                </p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Kaldis+Specialty+Coffee+Recavarren+598+Miraflores" 
+                   target="_blank" 
+                   class="map-btn">
+                   📍 Ver en Google Maps
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-glow"></div>
+        <div class="footer-logo">Kaldis Specialty Coffee</div>
+        <div class="footer-text">
+            <p>Desde 2015 llevando el café de especialidad a otro nivel en Lima.</p>
+            <p>Calle Gral. Recavarren 598, Miraflores 15074, Perú</p>
+            <p style="margin-top: 15px; font-style: italic; color: var(--oro); font-family: 'Great Vibes', cursive; font-size: 1.5rem;">
+                "Cada taza es una obra de arte"
+            </p>
+        </div>
+        <div class="social-links">
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Facebook">📘</a>
+            <a href="#" title="WhatsApp">💬</a>
+        </div>
+        <p class="copyright">
+            © 2026 Kaldis Specialty Coffee. Todos los derechos reservados. | Hecho con ☕ en Perú
+        </p>
+    </footer>
+
+    <script>
+        // Generar café cayendo
+        function createCoffeeRain() {
+            const container = document.getElementById('coffeeRain');
+            const symbols = ['☕', '🫘', '🌰', '✦', '•', '♦', '❋'];
+            
+            setInterval(() => {
+                const bean = document.createElement('div');
+                bean.className = 'coffee-bean';
+                bean.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                bean.style.left = Math.random() * 100 + '%';
+                bean.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                bean.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                bean.style.color = Math.random() > 0.5 ? '#C9A96E' : '#8B0000';
+                container.appendChild(bean);
+                
+                setTimeout(() => bean.remove(), 5000);
+            }, 300);
+        }
+
+        // Animación de scroll
+        function handleScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        // Efecto parallax en luces
+        document.addEventListener('mousemove', (e) => {
+            const lights = document.querySelectorAll('.glow-light');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            lights.forEach((light, index) => {
+                const speed = (index + 1) * 25;
+                light.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+
+        // Inicializar
+        window.addEventListener('load', () => {
+            createCoffeeRain();
+            handleScroll();
+        });
+
+        window.addEventListener('scroll', handleScroll);
+
+        // Efecto de typing en el título
+        const title = document.querySelector('h1');
+        const originalText = title.textContent;
+        title.textContent = '';
+        
+        let i = 0;
+        const typeWriter = () => {
+            if (i < originalText.length) {
+                title.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 150);
+            }
+        };
+        
+        setTimeout(typeWriter, 500);
+    </script>
+</body>
+</html>
